@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dua Jalur, Satu Kemerdekaan</title>
+<meta name="description" content="Website sejarah interaktif tentang perlawanan fisik dan diplomasi Indonesia, 1945–1949.">
+<style>
+:root{--ink:#201b18;--muted:#6c6259;--paper:#f5efe3;--paper2:#e9decb;--red:#9e3427;--gold:#b18a4b;--white:#fffaf1;--line:#d6c8b2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+a{color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+.topbar{position:sticky;top:0;z-index:20;background:#211d19f2;color:#fff9ee;border-bottom:1px solid #ffffff24;backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:20px}.brand{font-weight:bold;letter-spacing:.1em;font-size:.85rem}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{text-decoration:none;font-size:.9rem;color:#f4e8d6}.navlinks a:hover{color:#e8bd78}
+.hero{min-height:76vh;display:flex;align-items:center;color:#fffaf1;background:linear-gradient(90deg,#1d1915ee,#1d1915b5 55%,#1d191533),url('https://images.unsplash.com/photo-1469571486292-0ba58a5a5e5b?auto=format&fit=crop&w=1800&q=80') center/cover;position:relative}
+.hero .inner{padding:85px 0}.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:#e3bd7c;font:600 .8rem Arial,sans-serif}.hero h1{font-size:clamp(2.8rem,7vw,6.4rem);line-height:.98;margin:18px 0;max-width:850px}.hero p{font-size:1.15rem;max-width:650px;color:#f1e4d1}.btn{display:inline-block;border:0;padding:12px 20px;border-radius:3px;background:var(--red);color:white;text-decoration:none;font:600 .92rem Arial,sans-serif;margin:8px 8px 0 0}.btn.alt{background:transparent;border:1px solid #f4e8d6}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+section{padding:76px 0}.section-head{max-width:800px;margin-bottom:35px}.section-head h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin:8px 0}.section-head p{color:var(--muted)}.tag{font:700 .75rem Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+.intro-grid,.feature-grid,.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.panel{background:var(--white);padding:26px;border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #3023170b}.panel h3{margin-top:0;font-size:1.4rem}.panel p{color:#51483f}.image-card{overflow:hidden;padding:0}.image-card img{width:100%;height:250px;object-fit:cover;display:block}.image-card .content{padding:22px}
+.callout{border-left:5px solid var(--gold);padding:18px 22px;background:#eee3d0;margin:25px 0}
+.timeline{position:relative;margin:25px 0;padding-left:25px;border-left:2px solid var(--gold)}.event{position:relative;padding:0 0 28px 20px}.event:before{content:"";position:absolute;left:-32px;top:8px;width:13px;height:13px;border-radius:50%;background:var(--red);border:3px solid var(--paper)}.event time{font:700 .8rem Arial,sans-serif;letter-spacing:.1em;color:var(--red)}.event h3{margin:5px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.tab{background:transparent;border:1px solid var(--line);padding:10px 16px;border-radius:99px;color:var(--ink)}.tab.active{background:var(--red);border-color:var(--red);color:white}.tab-content{display:none}.tab-content.active{display:block}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.media-grid .panel{padding:20px}.media-grid a{color:var(--red)}
+details{background:var(--white);border:1px solid var(--line);border-radius:5px;padding:16px 20px;margin:12px 0}summary{cursor:pointer;font-weight:bold}
+.quiz{max-width:800px}.question{padding:18px 0;border-bottom:1px solid var(--line)}.question p{font-weight:bold}.question label{display:block;padding:8px 10px;margin:5px 0;background:var(--white);border:1px solid var(--line);border-radius:4px;cursor:pointer}.question label:hover{background:var(--paper2)}#quiz-result{margin-top:18px;font-weight:bold}
+footer{background:#211d19;color:#e8dccb;padding:35px 0}footer a{color:#e8bd78}.footergrid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.small{font: .86rem Arial,sans-serif;color:var(--muted)}.sources li{margin:10px 0}
+/* Museum-style enhancements */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.hero{background-attachment:fixed}
+.image-card img{cursor:zoom-in;transition:transform .45s ease,filter .45s ease}
+.image-card:hover img{transform:scale(1.035);filter:contrast(1.05)}
+.image-card{position:relative}
+.image-card .content{position:relative}
+.map-frame{width:100%;height:390px;border:0;border-radius:8px;background:#ddd}
+.image-modal{position:fixed;inset:0;background:#0b0908ee;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.image-modal.open{display:flex}
+.image-modal img{max-width:95vw;max-height:90vh;object-fit:contain}
+.image-modal button{position:absolute;top:18px;right:22px;border:1px solid white;background:transparent;color:white;border-radius:50%;width:45px;height:45px;font-size:1.5rem}
+.quote-banner{padding:45px 28px;background:#28221c;color:#f8ebd7;border-radius:8px;text-align:center;margin:25px 0}
+.quote-banner blockquote{font-size:clamp(1.5rem,4vw,2.5rem);margin:0 auto;max-width:800px;font-style:italic}
+.quote-banner small{display:block;color:#d9b775;margin-top:14px}
+.compare{overflow-x:auto}.compare table{width:100%;border-collapse:collapse;background:var(--white)}.compare th,.compare td{border:1px solid var(--line);padding:13px;text-align:left}.compare th{background:#30251d;color:#fff5e6}
+@media(prefers-reduced-motion:reduce){.reveal,.image-card img{transition:none}.hero{background-attachment:scroll}}
+.backtop{position:fixed;right:18px;bottom:18px;background:var(--red);color:white;border-radius:50%;width:46px;height:46px;border:0;font-size:1.2rem;box-shadow:0 5px 15px #0002}
+@media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:12px}.hero{min-height:65vh}.intro-grid,.feature-grid,.two-col,.media-grid{grid-template-columns:1fr}.image-card img{height:220px}section{padding:55px 0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap nav">
+    <div class="brand">ARSIP • 1945—1949</div>
+    <nav class="navlinks" aria-label="Navigasi utama">
+      <a href="#beranda">Beranda</a><a href="#fisik">Perlawanan Fisik</a><a href="#diplomasi">Diplomasi</a><a href="#timeline">Timeline</a><a href="#media">Media</a><a href="#referensi">Referensi</a><a href="#kuis">Kuis</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="beranda">
+  <div class="wrap inner">
+    <div class="eyebrow">Sejarah Indonesia • Revolusi Kemerdekaan</div>
+    <h1>Dua Jalur,<br>Satu Kemerdekaan</h1>
+    <p>Perlawanan fisik dan diplomasi menjadi dua jalan perjuangan bangsa Indonesia untuk mempertahankan kemerdekaan pada 1945–1949.</p>
+    <a class="btn" href="#fisik">Jelajahi cerita</a><a class="btn alt" href="#timeline">Lihat linimasa</a>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <div class="section-head"><div class="tag">Pengantar</div><h2>Kemerdekaan diproklamasikan. Perjuangan belum selesai.</h2><p>Setelah Proklamasi 17 Agustus 1945, Indonesia menghadapi upaya pihak asing untuk menguasai kembali wilayahnya. Perjuangan berlangsung melalui perlawanan langsung dan jalur diplomasi.</p></div>
+    <div class="intro-grid">
+      <article class="panel"><h3>⚔️ Perlawanan fisik</h3><p>Perjuangan melalui perlawanan langsung yang melibatkan rakyat, tentara, laskar, dan berbagai kelompok pejuang.</p><a class="btn" href="#fisik">Pelajari</a></article>
+      <article class="panel"><h3>✉️ Perlawanan diplomasi</h3><p>Perjuangan melalui perundingan, komunikasi politik, serta hubungan dengan negara dan organisasi internasional.</p><a class="btn" href="#diplomasi">Pelajari</a></article>
+    </div>
+  </div>
+</section>
+<section id="fisik" style="background:var(--paper2)">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Jalur pertama</div><h2>Perlawanan Fisik</h2><p>Keteguhan rakyat dan pejuang dalam menghadapi upaya penguasaan kembali Indonesia.</p></div>
+  <div class="feature-grid">
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Bung_Tomo.jpg/640px-Bung_Tomo.jpg" alt="Bung Tomo"><div class="content"><h3>Pertempuran Surabaya</h3><p>Perlawanan rakyat Surabaya menjadi simbol keberanian dan semangat mempertahankan kemerdekaan. Peristiwa ini diperingati setiap 10 November sebagai Hari Pahlawan.</p><p class="small">Tokoh yang dikenal: Bung Tomo.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/General_Sudirman.jpg/640px-General_Sudirman.jpg" alt="Jenderal Sudirman"><div class="content"><h3>Perjuangan Gerilya</h3><p>Perjuangan gerilya menjadi salah satu bentuk upaya mempertahankan keberadaan Republik. Jenderal Sudirman dikenal sebagai tokoh penting dalam perjuangan militer.</p><p class="small">Tokoh yang dikenal: Jenderal Sudirman.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bandung_Lautan_Api.jpg/640px-Bandung_Lautan_Api.jpg" alt="Bandung Lautan Api"><div class="content"><h3>Bandung Lautan Api</h3><p>Pengosongan dan pembakaran sejumlah wilayah Bandung oleh masyarakat dan pejuang pada Maret 1946 menjadi bagian dari strategi perjuangan agar wilayah tidak dikuasai lawan.</p><p class="small">Peristiwa: Maret 1946.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ambarawa.jpg/640px-Ambarawa.jpg" alt="Ambarawa"><div class="content"><h3>Pertempuran Ambarawa</h3><p>Perjuangan di Ambarawa, Jawa Tengah, menjadi salah satu peristiwa penting dalam upaya mempertahankan kemerdekaan di wilayah tersebut.</p><p class="small">Wilayah: Ambarawa, Jawa Tengah.</p></div></article>
+  </div>
+  <div class="callout"><strong>Makna perjuangan:</strong> Perlawanan fisik menunjukkan bahwa kemerdekaan bukan sekadar deklarasi, melainkan komitmen yang dipertahankan oleh rakyat.</div>
+  <h3>Tokoh perlawanan fisik</h3>
+  <div class="two-col">
+   <div class="panel"><h3>Bung Tomo</h3><p>Mengobarkan semangat rakyat Surabaya melalui pidato perjuangan.</p></div>
+   <div class="panel"><h3>Jenderal Sudirman</h3><p>Memimpin perjuangan militer dan gerilya dalam mempertahankan kemerdekaan.</p></div>
+   <div class="panel"><h3>Mohammad Toha</h3><p>Dikenal dalam perjuangan Bandung Lautan Api.</p></div>
+   <div class="panel"><h3>Letkol Isdiman</h3><p>Tokoh yang berperan dalam perjuangan di Ambarawa.</p></div>
+  </div>
+ </div>
+</section>
+<section id="diplomasi">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Jalur kedua</div><h2>Perlawanan Diplomasi</h2><p>Perjuangan melalui negosiasi, perundingan, dan dukungan internasional untuk memperkuat kedudukan Republik Indonesia.</p></div>
+  <div class="feature-grid">
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Linggarjati_agreement.jpg/640px-Linggarjati_agreement.jpg" alt="Perundingan Linggarjati"><div class="content"><h3>Perundingan Linggarjati</h3><p>Perundingan ini menghasilkan pengakuan de facto Belanda terhadap Republik Indonesia atas Jawa, Madura, dan Sumatra dalam kesepakatan yang dirumuskan.</p><p class="small">Periode: 1946–1947.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Renville_agreement.jpg/640px-Renville_agreement.jpg" alt="Perjanjian Renville"><div class="content"><h3>Perjanjian Renville</h3><p>Perundingan yang melibatkan Indonesia, Belanda, dan Komisi Tiga Negara. Hasilnya membawa konsekuensi politik dan wilayah yang berat bagi Republik.</p><p class="small">Periode: 1948.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Roem-Royen_agreement.jpg/640px-Roem-Royen_agreement.jpg" alt="Perundingan Roem Royen"><div class="content"><h3>Perundingan Roem–Royen</h3><p>Membantu membuka jalan bagi pemulihan pemerintahan Republik di Yogyakarta dan perundingan lanjutan menuju penyelesaian konflik.</p><p class="small">Periode: 1949.</p></div></article>
+   <article class="panel image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Round_Table_Conference.jpg/640px-Round_Table_Conference.jpg" alt="Konferensi Meja Bundar"><div class="content"><h3>Konferensi Meja Bundar (KMB)</h3><p>Menjadi tahapan penting yang menghasilkan kesepakatan penyerahan kedaulatan kepada Republik Indonesia Serikat pada akhir 1949.</p><p class="small">Periode: 1949.</p></div></article>
+  </div>
+  <h3>Tokoh diplomasi</h3>
+  <div class="two-col">
+   <div class="panel"><h3>Sutan Sjahrir</h3><p>Berperan dalam diplomasi Indonesia pada masa awal kemerdekaan, termasuk Linggarjati.</p></div>
+   <div class="panel"><h3>Mohammad Roem</h3><p>Memimpin delegasi Indonesia dalam Perundingan Roem–Royen.</p></div>
+   <div class="panel"><h3>Haji Agus Salim</h3><p>Berperan dalam diplomasi dan hubungan internasional Indonesia.</p></div>
+   <div class="panel"><h3>Soekarno & Mohammad Hatta</h3><p>Berperan dalam kepemimpinan politik dan perjuangan mempertahankan kemerdekaan.</p></div>
+  </div>
+  <div class="callout"><strong>Makna diplomasi:</strong> Diplomasi membawa persoalan kemerdekaan Indonesia ke tingkat internasional, memperkuat legitimasi Republik, dan membuka jalan bagi penyelesaian konflik.</div>
+ </div>
+</section>
+<div class="wrap"><div class="quote-banner reveal"><blockquote>“Kemerdekaan bukan hanya dicapai, tetapi juga dipertahankan dengan persatuan dan keberanian.”</blockquote><small>Pengantar refleksi • Revolusi Kemerdekaan Indonesia</small></div></div>
+<section id="timeline" style="background:var(--paper2)">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Linimasa</div><h2>1945—1949: Perjalanan mempertahankan kemerdekaan</h2><p>Garis waktu ringkas peristiwa yang membantu memahami keterkaitan berbagai perjuangan.</p></div>
+  <div class="timeline">
+   <div class="event"><time>17 AGUSTUS 1945</time><h3>Proklamasi Kemerdekaan</h3><p>Indonesia menyatakan kemerdekaannya.</p></div>
+   <div class="event"><time>10 NOVEMBER 1945</time><h3>Pertempuran Surabaya</h3><p>Perlawanan besar rakyat Surabaya; tanggal ini kemudian diperingati sebagai Hari Pahlawan.</p></div>
+   <div class="event"><time>1945</time><h3>Pertempuran Ambarawa</h3><p>Perjuangan mempertahankan wilayah di Jawa Tengah.</p></div>
+   <div class="event"><time>23 MARET 1946</time><h3>Bandung Lautan Api</h3><p>Pengosongan dan pembakaran sejumlah wilayah Bandung dalam konteks perjuangan.</p></div>
+   <div class="event"><time>1946—1947</time><h3>Perundingan Linggarjati</h3><p>Upaya diplomasi dalam konflik Indonesia–Belanda.</p></div>
+   <div class="event"><time>1948</time><h3>Perjanjian Renville</h3><p>Perundingan yang menghasilkan kesepakatan dengan konsekuensi bagi Republik.</p></div>
+   <div class="event"><time>1949</time><h3>Perundingan Roem–Royen</h3><p>Menjadi bagian dari proses menuju penyelesaian konflik.</p></div>
+   <div class="event"><time>1949</time><h3>Konferensi Meja Bundar</h3><p>Kesepakatan penting menuju penyerahan kedaulatan pada akhir 1949.</p></div>
+  </div>
+ </div>
+</section>
+<section id="media">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Media & dokumentasi</div><h2>Jelajahi sumber multimedia</h2><p>Gunakan media berikut untuk memperdalam materi. Link pencarian video disediakan agar kamu dapat memilih dokumenter yang sesuai dan memeriksa kanal penerbitnya.</p></div>
+  <div class="media-grid">
+   <article class="panel"><h3>🎥 Dokumenter: Pertempuran Surabaya</h3><p>Temukan dokumenter, arsip, dan rekonstruksi peristiwa.</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=dokumenter+Pertempuran+Surabaya+arsip">Cari video YouTube ↗</a></article>
+   <article class="panel"><h3>🎥 Dokumenter: Diplomasi Indonesia</h3><p>Video tentang Linggarjati, Renville, Roem–Royen dan KMB.</p><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=dokumenter+diplomasi+Indonesia+1945+1949">Cari video YouTube ↗</a></article>
+   <article class="panel"><h3>🖼️ Arsip foto: Revolusi Indonesia</h3><p>Foto sejarah dan dokumentasi visual dari berbagai peristiwa.</p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/Category:Indonesian_National_Revolution">Buka Wikimedia Commons ↗</a></article>
+   <article class="panel"><h3>📜 Arsip Nasional</h3><p>Dokumen, katalog, dan bahan arsip resmi.</p><a target="_blank" rel="noopener" href="https://anri.go.id/">Buka ANRI ↗</a></article>
+   <article class="panel"><h3>🏛️ Museum Nasional</h3><p>Informasi koleksi dan sejarah nasional.</p><a target="_blank" rel="noopener" href="https://www.museumnasional.or.id/">Buka Museum Nasional ↗</a></article>
+   <article class="panel"><h3>📚 Perpustakaan Nasional</h3><p>Telusuri buku, publikasi, dan koleksi sejarah.</p><a target="_blank" rel="noopener" href="https://www.perpusnas.go.id/">Buka Perpusnas ↗</a></article>
+  </div>
+ </div>
+</section>
+<section id="peta">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Peta sejarah</div><h2>Kenali lokasi perjuangan</h2><p>Peta berikut membantu melihat lokasi peristiwa dan tempat berlangsungnya perundingan secara geografis.</p></div>
+  <div class="panel"><iframe class="map-frame" loading="lazy" title="Peta lokasi sejarah Indonesia" src="https://www.google.com/maps?q=Surabaya,Ambarawa,Bandung,Yogyakarta&output=embed"></iframe><p class="small">Peta sematan bersifat umum. Telusuri lokasi spesifik setiap peristiwa untuk konteks lebih detail.</p></div>
+ </div>
+</section>
+<section id="referensi" style="background:var(--paper2)">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Referensi</div><h2>Sumber belajar & bacaan</h2><p>Daftar sumber awal untuk membantu pemeriksaan fakta dan pengembangan materi. Pastikan judul, penulis, tahun, dan akses dokumen diverifikasi sebelum digunakan sebagai kutipan akademik.</p></div>
+  <div class="panel sources">
+   <ol>
+    <li><strong>Modul Sejarah Indonesia Kelas XI — KD 3.10.</strong> Repositori Kementerian Pendidikan.<br><a target="_blank" rel="noopener" href="https://repositori.kemendikdasmen.go.id/21976/1/XI_Sejarah-Indonesia_KD-3.10_Final.pdf">Buka modul PDF ↗</a></li>
+    <li><strong>Sejarah Diplomasi Republik Indonesia: Periode 1945–1950.</strong> Katalog Perpustakaan Kementerian Luar Negeri.<br><a target="_blank" rel="noopener" href="https://perpustakaan.kemlu.go.id/index.php?id=9800&keywords=&p=show_detail">Lihat katalog ↗</a></li>
+    <li><strong>Sekitar Perang Kemerdekaan Indonesia: Diplomasi atau Bertempur.</strong> A.H. Nasution, katalog Perpustakaan Kementerian Luar Negeri.<br><a target="_blank" rel="noopener" href="https://perpustakaan.kemlu.go.id/index.php?id=9834&keywords=&p=show_detail">Lihat katalog ↗</a></li>
+    <li><strong>Katalog pameran perjuangan bangsa Indonesia.</strong> Repositori Kementerian Kebudayaan.<br><a target="_blank" rel="noopener" href="https://repositori.kemenbud.go.id/id/eprint/5971/">Lihat katalog ↗</a></li>
+    <li><strong>Guide Arsip Diplomasi Indonesia 1945–2009.</strong> Arsip Nasional Republik Indonesia.<br><a target="_blank" rel="noopener" href="https://anri.go.id/download/ga-7.-guide-arsip-diplomasi-indonesia-19452009-1708478383">Buka dokumen ↗</a></li>
+   </ol>
+  </div>
+ </div>
+</section>
+<section id="kuis">
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Uji pemahaman</div><h2>Kuis singkat</h2><p>Jawab lima pertanyaan berikut, lalu periksa skor kamu.</p></div>
+  <form class="panel quiz" id="quiz-form">
+   <div class="question"><p>1. Hari Pahlawan diperingati untuk mengenang peristiwa …</p><label><input type="radio" name="q1" value="a"> Bandung Lautan Api</label><label><input type="radio" name="q1" value="b"> Pertempuran Surabaya</label><label><input type="radio" name="q1" value="c"> Perundingan Renville</label></div>
+   <div class="question"><p>2. Tokoh yang dikenal memimpin perjuangan gerilya adalah …</p><label><input type="radio" name="q2" value="a"> Jenderal Sudirman</label><label><input type="radio" name="q2" value="b"> Mohammad Roem</label><label><input type="radio" name="q2" value="c"> Sutan Sjahrir</label></div>
+   <div class="question"><p>3. Perundingan Roem–Royen berlangsung pada tahun …</p><label><input type="radio" name="q3" value="a"> 1946</label><label><input type="radio" name="q3" value="b"> 1948</label><label><input type="radio" name="q3" value="c"> 1949</label></div>
+   <div class="question"><p>4. Konferensi Meja Bundar berlangsung di …</p><label><input type="radio" name="q4" value="a"> Jakarta</label><label><input type="radio" name="q4" value="b"> Den Haag</label><label><input type="radio" name="q4" value="c"> Surabaya</label></div>
+   <div class="question"><p>5. Diplomasi terutama dilakukan melalui …</p><label><input type="radio" name="q5" value="a"> Negosiasi dan hubungan internasional</label><label><input type="radio" name="q5" value="b"> Pertandingan olahraga</label><label><input type="radio" name="q5" value="c"> Pembangunan pabrik</label></div>
+   <button class="btn" type="submit">Periksa jawaban</button><button class="btn alt" type="reset" style="color:var(--ink);border-color:var(--line)">Ulangi</button>
+   <div id="quiz-result" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="section-head"><div class="tag">Penutup</div><h2>Dua jalur perjuangan, tujuan yang sama</h2><p>Perlawanan fisik dan diplomasi saling melengkapi. Perjuangan di dalam negeri memperlihatkan keteguhan bangsa, sementara diplomasi membawa aspirasi kemerdekaan ke forum internasional. Keduanya menjadi bagian penting dari perjalanan Indonesia menuju pengakuan kedaulatan.</p></div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap footergrid"><div><strong>DUA JALUR, SATU KEMERDEKAAN</strong><p>Website edukasi sejarah Indonesia • 1945–1949</p></div><div><p>Materi ini disusun untuk pembelajaran.</p><p class="small" style="color:#c9bba8">Periksa sumber dan hak penggunaan media sebelum publikasi.</p></div></div>
+</footer>
+<div class="image-modal" id="image-modal" role="dialog" aria-label="Tampilan gambar diperbesar"><button id="modal-close" aria-label="Tutup">×</button><img id="modal-image" alt="Gambar diperbesar"></div>
+<button class="backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Kembali ke atas">↑</button>
+<script>
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+ btn.classList.add('active');document.getElementById(btn.dataset.target).classList.add('active');
+}));
+document.getElementById('quiz-form').addEventListener('submit',function(e){
+ e.preventDefault();const answers={q1:'b',q2:'a',q3:'c',q4:'b',q5:'a'};let score=0;
+ for(const [q,a] of Object.entries(answers)){const chosen=this.querySelector('input[name="'+q+'"]:checked');if(chosen&&chosen.value===a)score++;}
+ const result=document.getElementById('quiz-result');result.textContent='Skor kamu: '+score+'/5. '+(score===5?'Hebat! Semua jawaban benar.':score>=3?'Bagus! Coba pelajari kembali bagian yang belum tepat.':'Terus belajar—baca materi lalu coba lagi.'); 
+});
+document.getElementById('quiz-form').addEventListener('reset',()=>{document.getElementById('quiz-result').textContent='';});
+
+// Reveal sections as they enter the viewport
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.panel,.section-head,.event,.quote-banner').forEach(el=>el.classList.add('reveal'));
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+// Lightbox image gallery
+const modal=document.getElementById('image-modal'),modalImage=document.getElementById('modal-image');
+document.querySelectorAll('.image-card img').forEach(img=>img.addEventListener('click',()=>{modalImage.src=img.src;modalImage.alt=img.alt;modal.classList.add('open')}));
+document.getElementById('modal-close').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body>
+</html>
